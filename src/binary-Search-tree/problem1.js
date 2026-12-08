@@ -12,12 +12,12 @@
  * @return {TreeNode}
  */
 var searchBST = function (root, val) {
-  let current = this.root;
+  let current = root;
   while (current !== null) {
-    if (value === current.value) {
-      return true;
+    if (val === current.val) {
+      return current;
     }
-    if (value < current.value) {
+    if (val < current.val) {
       current = current.left;
     } else {
       current = current.right;
