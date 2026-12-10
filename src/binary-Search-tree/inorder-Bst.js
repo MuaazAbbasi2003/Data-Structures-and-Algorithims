@@ -88,12 +88,47 @@ class BST {
     return res;
   }
   max(node = this.root) {
-    if (node.left === null) {
-      return node;
+    if (node === null) return null;
+    while (node.right !== null) {
+      node = node.right;
     }
-    while (node.left) {
+    return node;
+  }
+  min(node = this.root) {
+    if (node === null) return null;
+    while (node.left !== null) {
       node = node.left;
     }
+    return node;
+  }
+  delete(value, current = this.root) {
+    if (current === null) return null;
+    if (
+      value === current.value &&
+      current.left === null &&
+      current.right === null
+    ) {
+      return null;
+    } else if (
+      value === current.value &&
+      current.left !== null &&
+      current.right === null
+    ) {
+      return current.left;
+    } else if (
+      value === current.value &&
+      current.left === null &&
+      current.right !== null
+    ) {
+      return current.right;
+    }
+    if (value < current.value) {
+      current.left = this.delete(value, current.left);
+    } else if (value > current.value) {
+      current.right = this.delete(value, current.right);
+    }
+
+    return current;
   }
 }
 
