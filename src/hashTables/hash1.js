@@ -8,3 +8,13 @@ const students = [
 const student = students.find((s) => s.id === 103);
 
 console.log(student);
+
+function hash(key) {
+  let total = 0;
+
+  for (let i = 0; i < key.length; i++) {
+    total += key.charCodeAt(i);
+  }
+
+  return total % 10;
+}
